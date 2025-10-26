@@ -173,9 +173,16 @@ try {
 	if ($CompileVM) {
 		printCurrentTime
 		Write-Host "Compiling VM ..."
-		& $config.gamemaker_compiler --project="$($config.project_file)" --rp="$($config.gamemaker_runtime)" --lf="$($config.licence_file)" Windows PackageZip > "compile_log_vm.txt"
+		$log_file = "compile_log_vm.txt"
+		if ($config.immidiet_compiler_logging) {
+			& $config.gamemaker_compiler --project="$($config.project_file)" --rp="$($config.gamemaker_runtime)" --lf="$($config.licence_file)" Windows PackageZip > $log_file
+		} else {
+			$igor_output = & $config.gamemaker_compiler --project="$($config.project_file)" --rp="$($config.gamemaker_runtime)" --lf="$($config.licence_file)" Windows PackageZip
+			printCurrentTime
+			$igor_output > $log_file
+		}
 		# New-Item -Path "output/" -ItemType Directory > $null
-		Write-Output $note_about_intentional_error >> "compile_log_vm.txt"
+		Write-Output $note_about_intentional_error >> $log_file
 		printCurrentTime
 		
 		Move-Item -Path "./output/" -Destination "../output_vm"
@@ -185,9 +192,16 @@ try {
 	if ($CompileYYC) {
 		printCurrentTime
 		Write-Host "Compiling YYC ..."
-		& $config.gamemaker_compiler --project="$($config.project_file)" --rp="$($config.gamemaker_runtime)" --lf="$($config.licence_file)" --runtime=YYC Windows PackageZip > "compile_log_yyc.txt"
+		$log_file = "compile_log_yyc.txt"
+		if ($config.immidiet_compiler_logging) {
+			& $config.gamemaker_compiler --project="$($config.project_file)" --rp="$($config.gamemaker_runtime)" --lf="$($config.licence_file)" --runtime=YYC Windows PackageZip > $log_file
+		} else {
+			$igor_output = & $config.gamemaker_compiler --project="$($config.project_file)" --rp="$($config.gamemaker_runtime)" --lf="$($config.licence_file)" --runtime=YYC Windows PackageZip
+			printCurrentTime
+			$igor_output > $log_file
+		}
 		# New-Item -Path "output/" -ItemType Directory > $null
-		Write-Output $note_about_intentional_error >> "compile_log_yyc.txt"
+		Write-Output $note_about_intentional_error >> $log_file
 		printCurrentTime
 		
 		Move-Item -Path "./output/" -Destination "../output_yyc"
